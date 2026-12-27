@@ -16,8 +16,59 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Clinix — AI Medical Consultant</title>
-    <meta name="description" content="Sign in to E-Clinix AI Medical Consultant. Get instant, professional health guidance powered by artificial intelligence.">
+    <title>E-Clinix | AI Medical Chatbot Demo, Not a Real Clinic</title>
+    <meta name="description" content="A student demo of an AI medical chatbot built with FastAPI, Supabase and Cerebras. It gives general health information only. In an emergency, call 1122.">
+    <meta name="author" content="Massna Ijaz">
+    <link rel="canonical" href="https://medical-consultant-ai-chat-bot.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="E-Clinix demo">
+    <meta property="og:title" content="E-Clinix | AI Medical Chatbot Demo, Not a Real Clinic">
+    <meta property="og:description" content="A student demo of an AI medical chatbot built with FastAPI, Supabase and Cerebras. It gives general health information only. In an emergency, call 1122.">
+    <meta property="og:url" content="https://medical-consultant-ai-chat-bot.vercel.app/">
+    <meta property="og:image" content="https://medical-consultant-ai-chat-bot.vercel.app/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="E-Clinix, AI medical chatbot demo. Not a real clinic. In an emergency, call 1122.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://medical-consultant-ai-chat-bot.vercel.app/#code",
+          "name": "E-Clinix",
+          "description": "Demo of an AI medical chatbot. It is a student project and not a medical service.",
+          "url": "https://medical-consultant-ai-chat-bot.vercel.app/",
+          "image": "https://medical-consultant-ai-chat-bot.vercel.app/og.png",
+          "codeRepository": "https://github.com/massna-ijaz/Medical-Consultant-AI-ChatBot",
+          "programmingLanguage": [
+            "Python",
+            "JavaScript"
+          ],
+          "author": {
+            "@id": "https://massna-ijaz-portfolio.vercel.app/#massna-ijaz"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://massna-ijaz-portfolio.vercel.app/#massna-ijaz",
+          "name": "Massna Ijaz",
+          "url": "https://massna-ijaz-portfolio.vercel.app/",
+          "jobTitle": "Machine Learning Engineer and Computer Vision Researcher",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Gujrat"
+          },
+          "sameAs": [
+            "https://github.com/massna-ijaz",
+            "https://www.linkedin.com/in/massna-ijaz-ba7278398/",
+            "https://orcid.org/0009-0000-2109-1894"
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMEQ5NDg4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTIgNGEzIDMgMCAwIDAtMyAzdjRhMyAzIDAgMCAwIDYgMFY3YTMgMyAwIDAgMC0zLTN6IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTkgOGg2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0xMiAxNHYzYTIgMiAwIDAgMCAyIDJoMmEyIDIgMCAwIDAgMi0ydi0xIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTgiIGN5PSIxNCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
     <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMEQ5NDg4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTIgNGEzIDMgMCAwIDAtMyAzdjRhMyAzIDAgMCAwIDYgMFY3YTMgMyAwIDAgMC0zLTN6IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTkgOGg2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0xMiAxNHYzYTIgMiAwIDAgMCAyIDJoMmEyIDIgMCAwIDAgMi0ydi0xIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTgiIGN5PSIxNCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
