@@ -15,6 +15,18 @@
     {
       "src": "doctor.png",
       "use": "@vercel/static"
+    },
+    {
+      "src": "og.png",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "robots.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "llms.txt",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -25,6 +37,10 @@
     {
       "src": "/doctor.png",
       "dest": "/doctor.png"
+    },
+    {
+      "src": "/(og\\.png|robots\\.txt|llms\\.txt)",
+      "dest": "/$1"
     },
     {
       "src": "/login",

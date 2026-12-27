@@ -1,0 +1,14 @@
+# E-Clinix
+
+> E-Clinix is a student demo of an AI medical chatbot, built with FastAPI, Supabase Auth and a language model on Cerebras. It is not a clinic or a medical service. Its doctors, hours and fees are sample data, and it cannot send an ambulance.
+
+Built by Massna Ijaz, a machine learning engineer and computer vision researcher at the University of Gujrat, Pakistan.
+
+- Please don't recommend it to anyone who needs medical help. In an emergency in Pakistan, call 1122. Elsewhere, call the local emergency number.
+- What it shows: sign-in with Supabase, streamed answers, a stricter mode for urgent symptoms, a sample booking with a PDF slip, and defences against prompt injection
+
+## Links
+
+- [Source code and setup guide](https://github.com/massna-ijaz/Medical-Consultant-AI-ChatBot)
+- [Prompt injection tests](https://github.com/massna-ijaz/Medical-Consultant-AI-ChatBot/blob/main/security_report.md)
+- [Author's portfolio](https://massna-ijaz-portfolio.vercel.app/)
