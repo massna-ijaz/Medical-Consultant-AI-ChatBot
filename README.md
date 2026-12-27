@@ -1,123 +1,116 @@
-# 🩺 E-Clinix: Premium AI Medical Consultant Portal
+# E-Clinix: AI Medical Chatbot Demo
 
-E-Clinix is a state-of-the-art, premium AI-powered Telemedicine Portal. It integrates a lightweight, fast **FastAPI** backend with a modern, glassmorphic **Tailwind CSS/HTML5** frontend. The AI capability is powered by the **Llama 3.3 70B** model via the high-performance **Groq API**, backed by **Supabase Auth** for secure user access management.
+E-Clinix is a demo of an AI medical chatbot, built with FastAPI, Supabase and a language model on Cerebras. It answers general health questions, switches to a stricter mode for urgent symptoms and makes a sample appointment slip as a PDF. It is a student project and not a real clinic.
 
----
+**Live demo:** https://medical-consultant-ai-chat-bot.vercel.app
 
-## 🌟 Key Features
+![E-Clinix, AI medical chatbot demo. Not a real clinic. In an emergency, call 1122.](og.png)
 
-* **🔐 Multi-Method Authentication (Supabase Auth):**
-  * **Native Credentials:** Secure Email/Password SignUp, LogIn, and Forgot Password features with confirmation verification screens.
-  * **Social LogIn:** "Continue with Google" OAuth authentication.
-  * **Automatic Session Guards:** Automatic verification of active session tokens on chat entry, auto-login persistence, and seamless redirects.
-* **🧠 Conversational Chat Memory:** Preserves complete conversation history on the client side and persists sessions via Supabase database, allowing context-aware follow-up answers from the AI.
-* **⚡ Safety Precision Core (Dynamic Temperature):**
-  * **Clinical Triage / Precise Mode (Temp: 0.1):** Auto-triggers when severe or critical keywords (e.g., *chest pain*, *bleeding*, *dosage*, *emergency*) are detected, ensuring high safety, clinical precision, and urgent guidance to seek real medical help.
-  * **Normal / Empathetic Mode (Temp: 0.2 - 1.0):** Adjustable via a frontend slider to dial in the response temperature for general wellness queries.
-* **🎨 Premium Healthcare Aesthetics:** 
-  * Outfit and Plus Jakarta Sans typography, soft gradient backgrounds, animated glow rings, real-time diagnostic status pulses, and modern hover transitions.
-  * Sleek glassmorphic chat input bar and optimized dark mode contrast adjustments.
-  * Custom Base64-encoded SVG stethoscope favicon dynamically responsive across light and dark browser tabs.
-  * Native CSS Variable-driven typing indicators (three bouncing dots) adapting seamlessly to light/dark themes.
-* **🌗 Persistent Theme Engine:** Complete toggleable support for Light and Dark modes. The theme preference is stored in `localStorage` and initialized inline to eliminate screen flashing.
-* **👤 Dynamic Avatars:** Auto-generated user avatars displaying the user's name initial across the chat window and session history panel.
-* **✍️ Smooth Typewriter Streaming:** Utilizes a decoupled frontend queue buffer with dynamic-speed catch-up, delivering an ultra-smooth, character-by-character response effect (similar to ChatGPT/Gemini).
-* **📱 Fully Responsive:** Beautifully optimized dashboard layout across desktop, tablet, and mobile views.
-* **📋 Direct Copy Utilities:** One-click clipboard copy buttons for doctor's suggestions.
-* **📅 Tier 1: Interactive Booking & PDF Slip Generator:**
-  - Standardized conversational flow collecting Patient Name, Phone (11 digits, Pakistani mobile format starting with `03`), Age, Gender, Doctor, and Preferred Slot.
-  - **Strict Input Validation**: Automatically title-cases names, normalizes gender inputs (`Male`/`Female`/`Other`), formats phone numbers (`03XX-XXXXXXX`), and validates time slots strictly against doctor working hours and days.
-  - Automatically generates and serves a beautifully styled, print-ready PDF appointment confirmation slip.
-* **🚨 Tier 2: Emergency Escalation & Telegram Red Alert**:
-  - **Emergency Keyword Interceptor & Quick-Trigger Header Button**: Instantly triggers if emergency keywords are matched or when the header red alert button is clicked, bypassing all diagnostic/booking dialogs.
-  - **Ambulance Dispatch Dispatcher**: Collects patient name, contact number, and exact current address/location.
-  - **Telegram Bot Webhook**: Immediately triggers real-time Telegram alerts to the clinic response team containing the emergency details.
-  - **UI Red Alert Emergency Card**: Renders a visually striking emergency card in the chat pane with direct-call buttons to Government Rescue (1122) and the clinic helpline.
-* **🔒 Hardened Security Core:** 
-  * AI system prompt secured against jailbreaks, DAN-mode persona bypasses, system instruction leaks, and domain scope creep.
-  * Zero hardcoded frontend credentials: API configurations (Supabase URL, Anon Key) are served dynamically from the backend environment.
-* **📂 Local Static Asset Serving:** Backend server configured to directly serve files like the doctor avatar (`doctor.png`) securely.
+## Medical disclaimer
 
----
+E-Clinix gives general health information only. It cannot diagnose or treat you, and it cannot send an ambulance or a doctor. In an emergency in Pakistan call 1122, and elsewhere call your local emergency number.
 
-## 🏗️ Architecture & Data Flow
+## Features
+
+- Sign-in with email and password or with Google, through Supabase Auth
+- Chat history saved for each user in Supabase
+- Precise mode with temperature 0.1 when a message has words such as chest pain, bleeding or dosage
+- Temperature slider from 0.1 to 1.0 for general wellness questions
+- Answers that appear as the model writes them
+- Sample booking that checks the phone number, age, doctor and time slot, then makes a PDF slip
+- Emergency card with a call button for 1122
+- Input checks against prompt injection, described in the [security report](security_report.md)
+- Light and dark themes
+
+The four doctors, their hours and their fees are sample data in the code.
+
+## How it works
 
 ```mermaid
 graph TD
-    User([User Client]) -->|1. Sign In / OAuth| Auth[Supabase Auth]
-    Auth -->|2. Valid Session| UI[Index.html - Frontend UI]
-    UI -->|3. Get Env Keys| API_Config[FastAPI /api/config]
-    UI -->|4. Send Prompt & Chat History| API_Chat[FastAPI /api/chat]
-    API_Chat -->|5. Check Triage Keywords| KeywordCheck{Emergency Keywords Found?}
-    KeywordCheck -->|Yes| TempPrecise[Force Temperature = 0.1]
-    KeywordCheck -->|No| TempNormal[Apply Slider Temperature 0.2 - 1.0]
-    TempPrecise --> GroqReq[Request Groq API - Llama-3.3-70b-versatile]
-    TempNormal --> GroqReq
-    GroqReq -->|6. Return Reply Stream| API_Chat
-    API_Chat -->|7. Send Event Stream response| UI
+    User([Site visitor]) -->|Sign in| Auth[Supabase Auth]
+    Auth -->|Session| UI[Index.html chat page]
+    UI -->|Message and history| API[FastAPI /api/chat]
+    API --> Check{Urgent words?}
+    Check -->|Yes| Precise[Temperature 0.1]
+    Check -->|No| Normal[Slider temperature, up to 1.0]
+    Precise --> Model[Cerebras API]
+    Normal --> Model
+    Model -->|Streamed reply| UI
 ```
 
----
+## Tech stack
 
-## 📁 Repository Structure
+- Backend: Python, FastAPI, Pydantic, ReportLab
+- Frontend: HTML, JavaScript, Tailwind CSS
+- Sign-in and chat history: Supabase
+- Language model: Cerebras API
+- Hosting: Vercel
 
-```text
-Medical-Consultant/
-│
-├── .venv/                  # Python Virtual Environment
-├── .env                    # Secret Environment variables (API Keys, Supabase URLs)
-├── .gitignore              # Files/directories excluded from Git
-├── Index.html              # Main chat application dashboard interface
-├── Login.html              # Redesigned split-column auth portal (Login/Signup/Forgot Password)
-├── main.py                 # FastAPI backend router, SSE streamer & static file handler
-├── schemas.py              # Pydantic data validation schemas
-├── requirements.txt        # Python library dependencies
-├── doctor.png              # Doctor avatar profile image
-├── receipts/               # Generated PDF appointment slips (git ignored)
-├── security_report.md      # Security & Red-Teaming vulnerabilities report
-├── run_server.bat          # Easy double-click startup batch script
-├── vercel.json             # Vercel serverless functions and routing configs
-└── README.md               # Project documentation (Updated)
+## Run locally
+
+You need Python 3.10 or newer, a Supabase project and a [Cerebras](https://cloud.cerebras.ai/) API key.
+
+```bash
+git clone https://github.com/massna-ijaz/Medical-Consultant-AI-ChatBot.git
+cd Medical-Consultant-AI-ChatBot
+python -m venv .venv
+.venv\Scripts\activate       # Windows
+source .venv/bin/activate    # macOS or Linux
+pip install -r requirements.txt
 ```
 
----
+Create `.env` in the project folder:
 
-## 🚀 Setup & Getting Started
-
-### 1. Prerequisites
-Ensure you have **Python 3.10+** installed on your system.
-
-### 2. Configure Credentials
-Create a file named `.env` in the root folder (already ignored by Git to keep your credentials secure) and populate it with your keys:
-```env
-GROQ_API_KEY=your_actual_groq_api_key_here
+```
+CEREBRAS_API_KEY=your_cerebras_key
+CEREBRAS_MODEL=gpt-oss-120b
 SUPABASE_URL=your_supabase_project_url
 SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-### 3. Supabase Configuration
-To enable native and Google authentication:
-1. In the Supabase Dashboard, navigate to **Authentication > Providers > Google** and enable Google.
-2. Provide your Google OAuth Client ID and Secret.
-3. Configure Redirect URLs under authentication settings (e.g., add `http://127.0.0.1:8000/login` and https://medical-consultant-ai-chat-bot.vercel.app/).
-4. Create the required database tables (`Chat Sessions` and `Messages`) with standard schema columns to allow session storage.
+Set `CEREBRAS_MODEL`, because Cerebras retired the default in the code, `llama3.1-8b`, in May 2026.
 
-### 4. Launching the Application
-#### Windows (Recommended):
-Simply double-click the **`run_server.bat`** file. It automatically activates the Python virtual environment and starts the FastAPI server.
+In Supabase, create the tables `Chat Sessions` and `Messages`. For Google sign-in, turn on the Google provider and add `http://127.0.0.1:8000/login` to the redirect URLs. Then start the server:
 
-#### Manual Startup (Terminal):
 ```bash
-# 1. Activate Virtual Environment
-.venv\Scripts\activate
-
-# 2. Run the Server
 python -m uvicorn main:app --reload --port 8000
 ```
 
-Once running, visit **[http://127.0.0.1:8000](http://127.0.0.1:8000)** to sign in, which will redirect you to **[http://127.0.0.1:8000/chat](http://127.0.0.1:8000/chat)** upon successful login.
+Open http://127.0.0.1:8000. On Windows, `run_server.bat` does the same with a double-click.
 
----
+## Files
 
-## ⚠️ Important Medical Disclaimer
-This portal is built solely for informational, general health, and wellness consultation. It is **not** a replacement for professional clinical advice, diagnosis, or treatment. Under severe conditions or emergencies, users must consult a licensed medical doctor or contact local emergency services immediately.
+| File | What is in it |
+|---|---|
+| `main.py` | FastAPI routes, chat logic, booking flow and PDF slip |
+| `schemas.py` | Limits on message length, roles and history |
+| `Login.html` | Sign-in page |
+| `Index.html` | Chat page |
+| `security_report.md` | Prompt injection tests and defences |
+
+## FAQ
+
+### Is E-Clinix a real clinic?
+
+No. It is a student project. A booking makes a PDF slip and does not reserve anything with a doctor.
+
+### Can it diagnose my symptoms?
+
+No. It gives general information, so see a doctor about your own symptoms, tests or medicines.
+
+### Does the emergency form call an ambulance?
+
+No. It can only post a message to a Telegram chat that the developer sets up. Call 1122 yourself.
+
+### Is my chat private?
+
+Chats are saved in the project's Supabase database and sent to the Cerebras API for an answer. Don't type real medical records or personal details into the demo.
+
+### How does it handle prompt injection?
+
+Pydantic limits each message to 4,000 characters and allows only user and bot roles. The server removes fake system tags, blocks known jailbreak phrases and marks user text as untrusted for the model.
+
+## Author
+
+[Massna Ijaz](https://github.com/massna-ijaz), Machine Learning Engineer and Computer Vision Researcher. Portfolio: [massna-ijaz-portfolio.vercel.app](https://massna-ijaz-portfolio.vercel.app)
